@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NextGen Fraud Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="dashboard-wrapper">
+    <header class="header">
+      <div class="logo">🛡️ NextGen Fraud Intelligence</div>
+      <div class="status-indicator">
+        <span class="dot"></span> System Online
+      </div>
+    </header>
+    <main class="dashboard-grid">
+      <!-- Left Panel: Transaction Input -->
+      <section class="card input-section">
+        <h2>New Transaction Entry</h2>
+        <p class="subtitle">Enter transaction details or generate a synthetic baseline.</p>
+        <form id="fraudForm">
+          <div class="form-group">
+            <label for="modelSelect">AI / Quantum Engine</label>
+            <select id="modelSelect">
+              <optgroup label="Classical Engines">
+                <option value="random_forest" selected>Random Forest (Ensemble)</option>
+                <option value="xgboost">XGBoost (Gradient Boosting)</option>
+                <option value="logistic_regression">Logistic Regression</option>
+              </optgroup>
+              <optgroup label="Quantum-Assisted Engines">
+                <option value="vqc">Quantum VQC (Simulated)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label for="txAmount">Amount ($)</label>
+              <input type="number" id="txAmount" step="0.01" value="120.50" required>
+            </div>
+            <div class="form-group">
+              <label for="txTime">Time Offset (s)</label>
+              <input type="number" id="txTime" value="45200" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Encrypted PCA Features (V1 - V28)</label>
+            <div class="pca-container">
+              <textarea id="txPCA" rows="3" readonly></textarea>
+              <button type="button" id="btnRandomize" class="btn-secondary">🎲 Randomize Vector</button>
+            </div>
+            <small>Representing anonymized biometric, merchant, and location data.</small>
+          </div>
+          <button type="submit" class="btn-primary" id="analyzeBtn">
+            <span class="icon">🔍</span> Analyze Transaction Risk
+          </button>
+        </form>
+      </section>
+      <!-- Right Panel: Risk Output -->
+      <section class="card output-section">
+        <h2>Risk Assessment</h2>
+        <p class="subtitle">Real-time fraud probability and mathematical statistics.</p>
+        <div id="loadingOverlay" class="hidden">
+          <div class="spinner"></div>
+          <p>Running Quantum & AI Analysis...</p>
+        </div>
+        <div id="resultBox" class="result-box hidden">
+          <div class="verdict-banner" id="verdictBanner">
+            <h1 id="predictionText">Legitimate</h1>
+            <p id="riskText">Risk Level: Low</p>
+          </div>
+          <div class="gauge-container">
+            <div class="gauge-labels">
+              <span>0% (Safe)</span>
+              <span>100% (Fraud)</span>
+            </div>
+            <div class="gauge">
+              <div id="gaugeFill" class="gauge-fill"></div>
+            </div>
+            <div class="prob-text">Fraud Probability: <span id="probValue">0.00</span>%</div>
+          </div>
+          <div class="stats-box">
+             <h3>Mathematical Statistics</h3>
+             <ul id="mathStats"></ul>
+          </div>
+          <div class="engine-meta">
+            <p><strong>Engine Used:</strong> <span id="metaEngine">-</span></p>
+            <p><strong>Latency:</strong> <span id="metaLatency">-</span></p>
+          </div>
+        </div>
+        <div id="placeholderBox" class="placeholder-box">
+          <p>Waiting for transaction data...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
