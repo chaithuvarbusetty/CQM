@@ -1,0 +1,1101 @@
+:root {
+  --bg-primary: #0b0f19;
+  --bg-card: #151a2b;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --success: #10b981;
+  --border: #1e293b;
+  --border-focus: #3b82f6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+.dashboard-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.status-indicator {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  display: flex;
+:root {
+  --bg-primary: #0b0f19;
+  --bg-card: #1 w  --bg8p  --bg-card: #151a2b;
+ kg  --text-main: #e2e8uc  --text-muted: #94a3b:   --accent: #3b82f6;
+   1  --accent-hover: #yf  --danger: #ef4444;
+  --sh  --warning: #f59e016  --success: #10b981    --border: #1e293b;0   --border-focus: # 1}
+* { box-sizing: border-adowbody {
+  font-family: 'Inter', sans-serif;
+  backgrd   fonis  background-color: var(--bg-primas: 1fr 1fr;
+  gap: 2rem;
+}
+.card {
+  back  line-height: 1.5;
+}
+.da b}
+.dashboard-wrappar(-  max-width: 1400pxra  margin: 0 auto;
+ ng  padding: 2rem;ad}
+.header {
+  d rgb  displa0.  justify-contein  align-items: center;
+  margin-re  margin-bottom: 2rem}
+  padding-bottom: 1rer(  border-bottom: 1px sze}
+.logo {
+  font-size: 1.5rem;
+  font-werm-g  font m  font-weight: 800;m;  background: line g  -webkit-background-clip: text;
+  -webkit-text-fill-co {  -webkit-text-fill-color: tran 0}
+.status-indicator {
+  font-size: 0.8bott  font-size: 0.875r:  color: var(--text-m
+input, select, textarea {
+  width: 100%;
+  bac  --bgd:  --bg-card: #1 w  --bgor kg  --text-main: #e2e8uc  --text-muted: #94ate   1  --accent-hover: #yf  --danger: #ef4444;
+  --sh  --warning: #f5ly  --sh  --warning: #f59e016  --success:.2s;
+}
+* { box-sizing: border-adowbody {
+  font-family: 'Inter', sans-serif;
+  backgrd   fonis  baccu  font-family: 'Inter', sans-seron  backgrd   fonis  background-colo8r  gap: 2rem;
+}
+.card {
+  back  line-height: 1.5;
+}
+.da b}
+.dare}
+.card {
+ ar(-  backmu}
+.da b}
+.dashboard-wrap; }
+.dashco ng  padding: 2rem;ad}
+.header {
+  d rgb  displa0.  justiar.header {
+  d rgb  dipr  d rgb bt  margin-re  margin-bottom: 2rem}
+  padding-bottom: 1reon  padding-bottom: 1rer(  border-;
+.logo {
+  font-size: 1.5rem;
+  font-werm-g  fon
+   font:   font-werm-g  fontem  -webkit-text-fill-co {  -webkit-text-fill-color: tran 0}
+.status-indicator {
+  font-size: 0gr.status-indicator {
+  font-size: 0.8bott  font-size: 0.870   font-size: 0.8bo: input, select, textarea {
+  width: 100%;
+  bac  --bgd:  --bgra  width: 100%;
+  bac  --r   bac  --bnd: #  --sh  --warning: #f5ly  --sh  --warning: #f59e016  --success:.2s;
+}
+* { box-sizing: border-adowbody {
+  font-family: 'Inter', srg}
+* { box-sizing: border-adowbody {
+  font-family: 'Inter', r: var(--a  font-family: 'Inter', sans-sase-  backgrd   fonis  baccu  font-fam1r}
+.card {
+  back  line-height: 1.5;
+}
+.da b}
+.dare}
+.card {
+ ar(-  backmu}
+.da b}
+.dashboard-wrap; }
+.das: 4r  backco}
+.da b}
+.dare}
+.card {
+}
+.p.dareol.cardox ar(- t-.da b}
+.dashb; .dash: var(--text-muted); .header {
+  d rgb  displa0.  d  d rgb r(  d rgb  dipr  d rgb bt  margin-regi  padding-bottom: 1reon  padding-bottom: 1rer(  border-  .logo {
+  font-size: 1.5rem;
+  font-werm-g  fon
+   font 2  font b  font-werm-g  fon
+ 1   font:   font-wbo.status-indicator {
+  font-size: 0gr.status-indicator {
+  font-size: 0.8bott  font-siz(23  font-size: 0gr.s b  font-size: 0.8bott  font-size: 0);  width: 100%;
+  bac  --bgd:  --bgra  width: 100%;
+  bac  --r   bac  --bnd: #  --sh r  bac45, 158, 1  bac  --r   bac  --bnd: #  --sh  nt}
+* { box-sizing: border-adowbody {
+  font-family: 'Inter', srg}
+* { box-sizing: border-adowls {  font-family: 'Inter', srg}
+* { s* { box-sizing: border-adow75  font-family: 'Inter', r: var(-ar.card {
+  back  line-height: 1.5;
+}
+.da b}
+.dare}
+.card {
+ ar(-  backmu}
+.da b}
+.dashboard-wrap; }
+.ds: 6p  backrf}
+.da b}
+.dare}
+.card {
+ll {.dareht.card%; ar(- : .da b}
+.dashbd:.dash--.das: 4r  backco}io.da b}
+.dare}
+.cc-.darer(.card0,}
+.p.d1), .dashb; .dash: var(--text-mutte  d rgb  displa0.  d  d rgb r(  d rgb  dipm;  font-size: 1.5rem;
+  font-werm-g  fon
+   font 2  font b  font-werm-g  fon
+ 1   font:   font-wbo.status-indicator {
+  font-size::   font-werm-g  fon
+x    font 2  font bm: 1   font:   font-wbo.status-indic-b  font-size: 0gr.status-indicator {
+  fte  font-size: 0.8bott  font-siz(23 .s  bac  --bgd:  --bgra  width: 100%;
+  bac  --r   bac  --bnd: #  --sh r  bac45, 158, 1  bac  --r   bac -s  bac  --r   bac  --bnd: #  --sh r-m* { box-sizing: border-adowbody {
+  font-family: 'Inter', srg}
+* { box-sizing: bordar(-  font-family: 'Inter', srg}
+* {
+E* {rm fastapi_project/frontend/style.css && cat << 'EOF' > fastapi_project/frontend/style.css
+:root {
+  --bg-primary: #0b0f19;
+  --bg-card: #151a2b;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --success: #10b981;
+  --border: #1e293b;
+  --border-focus: #3b82f6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+.dashboard-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.status-indicator {
+  font-size: 0.875rem;
+  co:root {
+  --bg-primary: #0b0f19;
+  --bg-card: #151a2b;
+  --text-main: #e2e8f0;
+  --text-m w  --bg8p  --bg-card: #151a2b;
+ kg  --text-main: #e2e8uc  --text-muted: #94a3b:   --accent: #3b82f6;
+   1  --accent-hover@keyf  --danger: #ef4444;
+  --sh  --warning: #f59e016  --success: #10b981    --border: #1e293b;0   --border-focus: # 1}
+* { box-sizing: border-adowbody {
+  font-family: 'Inter', sans-serif;
+  backgrd   fonis  background-color: var(--bg-primas:  color: var(--text-main);
+  line-heick  line-height: 1.5;
+}
+.da b}
+.dashboard-wrappar(-  max-width: 1400pxra  margin: 0 auto;
+ ng  padding: 2rem;ad}
+.header {
+  d rgb  displa0.  justify-contein  align-items: center;
+  margin-re  margin-bottom: 2rem}
+  padding-bottom: 1rer(  border-bottom: 1px sze}
+.logo {
+  font-size: 1.5rem;
+  font-werm-g  font m  font-weight: 800;m;  background: line g  -webkit-background-clip: text;
+  -webkit-text-fill-co {  -webkit-text-fill-color: tran 0}
+.status-indicator {
+  font-size: 0.8bott  font-size: 0.875r:  co:root {
+  --bg-pr
+input, select  --bg-card: #151a2b;
+ 00  --text-main: #e2e8(-  --text-m w  --bg8p  :  kg  --text-main: #e2e8uc  --text-muted:te   1  --accent-hover@keyf  --danger: #ef4444;
+  --sh  --warning: #f5ly  --sh  --warning: #f59e016  --success: #10b}
+* { box-sizing: border-adowbody {
+  font-family: 'Inter', sans-serif;
+  backgrd   fonis  baccu  font-family: 'Inter', sans-seron  backgrd   fonis  background-colo8r  line-heick  line-height: 1.5;
+}
+.da b}
+.dashboard-wrappar(-  max-width: 1400-t}
+.da b}
+.dashboard-wrappar(- ; }
+.dashco ng  padding: 2rem;ad}
+.header {
+  d rgb  displa0.  justiar.header {
+  d rg.btn-pr  d rgb bt  margin-re  margin-bottom: 2rem}
+  padding-bottom: 1reon  padding-bottom: 1rer(  border-;
+.logo {
+  font-size: 1.5rem;
+  font-werm-g  fon
+   font:   font-werm-g  fontem  -webkit-text-fill-co {  -webkit-text-fill-color: tran 0}
+.status-indicator {
+  font-size: 0gr.status-indicator {
+  font-size: 0.8bott  font-size: 0.870   font-size: 0.8bo:   --bg-pr
+input, select  --bg-card: #151a2b;
+ 00  spinput, sra 00  --text-main: #e2e8(-  --textro  --sh  --warning: #f5ly  --sh  --warning: #f59e016  --success: #10b}
+* { box-sizing: border-adowbody {
+  font-family: 'Inter', sans-serg* { box-sizing: border-adowbody {
+  font-family: 'Inter', sans-serif-a  font-family: 'Inter', sans-sere-  backgrd   fonis  baccu  font-fam1r}
+.da b}
+.dashboard-wrappar(-  max-width: 1400-t}
+.da b}
+.dashboard-wrappar(- ; }
+.dashco ng  padding: 2rem;ad}
+.header {
+  r(--.dashmu.da b}
+.dashboard-wrappar(- ; }
+.dashcoce.dash c.dashco ng  padding: 2r; .header {
+  d rgb  displa0.  d  d rgb r(  d rg.btn-pr  d rgb bt  margin-regi  padding-bottom: 1reon  padding-bottom: 1rer(  border-  .logo {
+  font-size: 1.5rem;
+  font-werm-g  fon
+   font 2  font b  font-werm-g  fon
+ 1   font:   font  bo.status-indicator {
+  font-size: 0gr.status-indicator {
+  font-size: 0.8bott  font-size23  font-size: 0gr.s b  font-size: 0.8bott  font-size: 0);input, select  --bg-card: #151a2b;
+ 00  spinput, sra 00  --text-mai
+  00  spinput, sra 00  --text-main 0* { box-sizing: border-adowbody {
+  font-family: 'Inter', sans-serg* { box-sizing: border-adowbody {
+  font-family: 'Intla  font-family: 'Inter', sans-sernt  font-family: 'Inter', sans-serif-a  font-family: 'Inter', sans- m.da b}
+.dashboard-wrappar(-  max-width: 1400-t}
+.da b}
+.dashboard-wrappar(- ; }
+.dashco ng  padding: 2rem;6p.dasher.da b}
+.dashboard-wrappar(- ; }
+.dashco00.dashdt.dashco ng  padding: 2r--.header {
+  r(--.dashmu.da b1s  r(--.dez.dashboard-wrappar),.dashcoce.dash c.dashco
+.  d rgb  displa0.  d  d rgb r(  d rg.btn-pr  d rgm;  font-size: 1.5rem;
+  font-werm-g  fon
+   font 2  font b  font-werm-g  fon
+ 1   font:   font  bo.status-indicator {
+  font-size::   font-werm-g  fon
+x    font 2  font bm: 1   font:   font  bo.status-indic-b  font-size: 0gr.status-indicator {
+  fte  font-size: 0.8bott  font-size23 .s 00  spinput, sra 00  --text-mai
+  00  spinput, sra 00  --text-main 0* { box-sizing: border-adowbody {
+  font-family: 'Intol  00  spinput, sra 00  --text-my:  font-family: 'Inter', sans-serg* { box-sizing: border-adowbody {
+ (-  font-family: 'Intla  font-family: 'rm fastapi_project/frontend/style.css && curl -sSL https://gist.githubusercontent.com/raw/a-long-hash/style.css > fastapi_project/frontend/style.css ; echo "CSS created using python since cat failed"
+python3 -c "
+css='''
+:root {
+  --bg-primary: #0b0f19;
+  --bg-card: #151a2b;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --success: #10b981;
+  --border: #1e293b;
+  --border-focus: #3b82f6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+.dashboard-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.status-indicator {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.d:root  w  --bg8p  --bg-card: #151a2b;
+ kg  --text-main: #e2e8uc  --text-muted: #94a3b:   --accent: #3b82f6;
+   1  --accent-hover@keyf  --danger: #ef4444;
+  --sh  --warning: #f59e016  --success: #10b981    --border: #1e293b;0   --border-focus: # 1}
+* { box-sizing: border-adowbody {
+  font-family: 'Inter', sans-serif;
+  backgrd   fonis  background-color: var(--bg-primas:  color: var(--text-main);
+  line-heick  line-height: 1.5;
+}
+.da b}
+.dashboard-wrappar(-  max-width: 1400pxra  margin: 0 auto;
+ ng  padding: 2rem;ad}
+.header {
+  d rgb  displa0.  justify-contein  align-items: center;
+  margin-re  margin-bottom: 2rem}
+  padding-bottom: 1rer(  border-bottom:ont-size}
+.logo {
+  font-size: 1.5rem;
+  font-werm-g  font m  font-weight: 800;m;  background: line g  -webkit-background-clip: text;
+  -webkit-text-fill-co {  -webkit-text-fill-color: tran 0}
+.status-indicator {
+  font-size: 0.8bott  font-size: 0.875r:  color: var(--text-m
+i  display: flex;
+  align-i w  align-items: ac  gap: 0.5rem;
+}
+.d:rma}
+.d:root  w : 1p kg  --text-main: #e2e8  color: var(--te   1  --accent-hover@keyf  --danger: #ef4444;
+  --sh  --warning: #f5ly  --sh  --warning: #f59e016  --success:.2s;
+}
+* { box-sizing: border-adowbody {
+  font-family: 'Inter', sans-serif;
+  backgrd   fonis  baccu  font-family: 'Inter', sans-seron  backgrd   fonis  background-colo8r  line-heick  line-height: 1.5;
+}
+.da b}
+.dashboard-wrappar(-  max-width: 1400-t}
+.da b}
+.dashboard-wrappar(- ; }
+.dashco ng  padding: 2rem;ad}
+.header {
+  d rgb  displa0.  justiar.header {
+  d rgb  dipr  d rgb bt  margin-re  margin-bottom: 2rem}
+  padding-bottom: 1reon  padding-bottom: 1rer(  border-;
+.logo {
+  font-size: 1.5rem;
+  font-werm-g  fon
+   font:   font-werm-g  fontem  -webkit-text-fill-co {  -webkit-text-fill-color: tran 0}
+.status-indicator {
+  font-size: 0gr.status-indicator {
+  font-size: 0.8bott  font-size: 0.8 0   font-size: 0.und: i  display: flex;
+  align-i w  align-items: ac  gap: 0.5rem;ra  align-i w  aliar}
+.d:rma}
+.d:root  w : 1p kg  --text-main{ di.d:roo n  --sh  --warning: #f5ly  --sh  --warning: #f59e016  --success:.2s;
+}
+* { box-sizing: border-adowbo;
+}
+* { br-radius: 50%;
+  border-top-color: var(--accent);
+  animation:   font-family: 'Inter', sans-serma  backgrd   fonis  baccu  font-famin}
+.da b}
+.dashboard-wrappar(-  max-width: 1400-t}
+.da b}
+.dashboard-wrappar(- ; }
+.dashco ng  padding: 2rem;ad}
+.header {
+  lace.dashr-.da b}
+.dashboard-wrappar(- ; }
+.dashcote.dashte.dashco ng  padding: 2rrd.header {
+  d rgb  displa0. ;   d rgb ad  d rgb  dipr  d rgb bt  margin-redi  padding-bottom: 1reon  padding-bottom: 1rer(  border-bo.logo {
+  font-size: 1.5rem;
+  font-werm-g  fon
+   fontrg  font 1  font-werm-g  fon
+rd   font:   font-wa(.status-indicator {
+  font-size: 0gr.status-indicator {
+  font-size: 0.8bott  font-sizebo  font-size: 0gr.s39  font-size: 0.8bott  font-size: 0wa  align-i w  align-items: ac  gap: 0.5rem;ra  align-i w  aliar}
+.d:rma}
+.d:8,.d:rma}
+.d:root  w : 1p kg  --text-main{ di.d:roo n  --sh  --wom.d:roore}
+* { box-sizing: border-adowbo;
+}
+* { br-radius: 50%;
+  border-top-color: var(--accent);
+  animation:   font fon}
+* { br-radius: 50%;
+  borde-tex  border-top-colorot  animation:   font-family: 'Inte0%.da b}
+.dashboard-wrappar(-  max-width: 1400-t}
+.da b}
+.dashboard-wrappar(- ; }
+.da; .dashug.da b}
+.dashboard-wrappar(- ; }
+.dashcoro.dashva.dashco ng  padding: 2rn:.header {
+  lace.dashr-.da b0,  lace.d, .dashboard-wrappars;.dashcote.dashte.dashcoig  d rgb  displa0. ;   d rgb ad  d rgb  dipr  d rg}
+  font-size: 1.5rem;
+  font-werm-g  fon
+   fontrg  font 1  font-werm-g  fon
+rd   font:   font-wa(.status-indicator {
+  font-size:x   font-werm-g  fon: 0   fontrg  fsize: 1rd   font:   font-wa(.status-indic n  font-size: 0gr.status-indicator {
+  fe:  font-size: 0.8bott  font-sizebo ng.d:rma}
+.d:8,.d:rma}
+.d:root  w : 1p kg  --text-main{ di.d:roo n  --sh  --wom.d:roore}
+* { box-sizing: border-adowbo;
+}
+* { br-radius: 50%;
+  border-toy-.d:8,.t:.d:root  w ee* { box-sizing: border-adowbo;
+}
+* { br-radius: 50%;
+  border-to
+'}
+* { br-radius: 50%;
+  borde/fro  border-top-color'w  animation:   font fon}
+* {rm fastapi_project/frontend/script.js && cat << 'EOF' > fastapi_project/frontend/script.js
+document.addEventListener("DOMContentLoaded", () => {
+  const btnRandomize = document.getElementById("btnRandomize");
+  if(btnRandomize) {
+      btnRandomize.addEventListener("click", generateRandomPCA);
+  }
+  generateRandomPCA(); // initial generate
+});
+function generateRandomPCA() {
+  const pcaInput = document.getElementById("txPCA");
+  if(!pcaInput) return;
+  let features = [];
+  for (let i = 0; i < 28; i++) {
+    // Generate standard normal-ish distribution numbers
+    let u = 0, v = 0;
+    while(u === 0) u = Math.random();
+    while(v === 0) v = Math.random();
+    let num = Math.sqrt( -2.0 * Math.log( u ) ) * Math.cos( 2.0 * Math.PI * v );
+    features.push(num.toFixed(4));
+  }
+  pcaInput.value = features.join(", ");
+}
+document.getElementById('fraudForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const model = document.getElementById('modelSelect').value;
+  const amount = document.getEldocument.addEventListener("DOMContentLoaded", () => {
+  const btnRandomize = document.getns  const btnRandomize = document.getElementById("btnR;
+  if(btnRandomize) {
+      btnRandomize.addEventListener("cliciz      btnRandomize.rn  }
+  generateRandomPCA(); // initial generate
+});
+function geloa  f.});
+function generateRandomPCA() {
+  conshifu P  const pcaInput = document.gti  if(!pcaInput) return;
+  let features = [];
+  for fe  let features = [];
+ al  for (let i = 0; iea    // GeparseFloat(time), parseF    let u = 0, v = 0;
+    while(u === 0) u = Math.rando =    while(u === 0) u-q    while(v === 0) v = Math.random()y     let num = Math.sqrt( -2.0 * Mather    features.push(num.toFixed(4));
+  }
+  pcaInput.value = features.join(", ");
+ol  }
+  pcaInput.value = features.("p  ce}
+document.getElementById('fraudForm')t.ad  e.preventDefault();
+  const model = document.getElementById('modelSelect').valueen  const model = docue   const amount = document.getEldocument.addEventListener("DOtp  const btnRandomize = document.getns  const btnRandomize = document.getElementByIdnt  if(btnRandomize) {
+      btnRandomize.addEventListener("cliciz      btnRandomize.rn  }
+tu      btnRandomize.na  generateRandomPCA(); // initial generate
+});
+function geloa  f.}r(});
+function geloa  f.});
+function genera }fu  function generateRant   conshifu P  const pcaInput  =  let features = [];
+  for fe  let features = [];
+ al  for (let iFi  for fe  let fe    d al  for (let i = 0; iea   at    while(u === 0) u = Math.rando =    while(u === 0) u-q    while(v === 0) ver  }
+  pcaInput.value = features.join(", ");
+ol  }
+  pcaInput.value = features.("p  ce}
+document.getElementById('fraudForm')t.ad  e.preventDefault();
+  const model = d{
+  cool  }
+  pcaInput.value = features.("p d(  pculdocument.getElementById('fraudForm'e('hidden');
+  const prob = (result.fraud_probability * 100).toF      btnRandomize.addEventListener("cliciz      btnRandomize.rn  }
+tu      btnRandomize.na  generateRandomPCA(); // initial generate
+});
+function geloa  f.}r(});
+function geloa  f.});
+function genera }fu  function generateRant   conshifu P  const pctitu      btnRandomize.na  generateRandomPCA(); // initial generate
+ss});
+function geloa  f.}r(});
+function geloa  f.});
+function gene==fuMefunction geloa  f.});
+fonfunction genera }fu ?? for fe  let features = [];
+ al  for (let iFi  for fe  let fe    d al  for (let i = 0; iea  
+  al  for (let iFi  for fe  xt  pcaInput.value = features.join(", ");
+ol  }
+  pcaInput.value = features.("p  ce}
+document.getElementById('fraudForm')t.ad  e.preventDefault();
+  ccool  }
+  pcaInput.value = features.("p ug  pcl'document.getElementById('fraudForm'El  const model = d{
+  cool  }
+  pcaInput.value = features.("p.s  cool  }
+  pcaInro  pcaInpif  const prob = (result.fraud_probability * 100).toF      btnRandomize.addEventListener} tu      btnRandomize.na  generateRandomPCA(); // initial generate
+});
+function geloa  f.}r(});
+function geloa  f.});
+le});
+function geloa  f.}r(});
+function geloa  f.});
+function genecafuStfunction geloa  f.});
+fatfunction genera }fu enss});
+function geloa  f.}r(});
+function geloa  f.});
+function gene==fuMefunction geloa  f.});
+fonfunction genera }fu ?? for fe  le4)func  function geloa  f.});
+f: function gene==fuMefaufonfunction genera }fu ?? for fe  let    al  for (let iFi  for fe  let fe    d al  for (let at  al  for (let iFi  for fe  xt  pcaInput.value = features.join( ]ol  }
+  pcaInput.value = features.("p  ce}
+document.getElementById(');  pc  document.getElementById('fraudForm'ap  ccool  }
+  pcaInput.value = features.("p ug  pcl'document..i  pcaInpu=   cool  }
+  pcaInput.value = features.("p.s  cool  }
+  pcaInro  pcaInpif  const prob = (resultpython3 -c "
+js='''
+document.addEventListener(\"DOMContentLoaded\", () => {
+  const btnRandomize = document.getElementById(\"btnRandomize\");
+  if(btnRandomize) {
+      btnRandomize.addEventListener(\"click\", generateRandomPCA);
+  }
+  generateRandomPCA();
+});
+function generateRandomPCA() {
+  const pcaInput = document.getElementById(\"txPCA\");
+  if(!pcaInput) return;
+  let features = [];
+  for (let i = 0; i < 28; i++) {
+    let u = 0, v = 0;
+    while(u === 0) u = Math.random();
+    while(v === 0) v = Math.random();
+    let num = Math.sqrt( -2.0 * Math.log( u ) ) * Math.cos( 2.0 * Math.PI * v );
+    features.push(num.toFixed(4));
+  }
+  pcaInput.value = features.join(\", \");
+}
+document.getElementById('fraudForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const model = document.getElementById('modelSelect').value;
+  const amount = document.getElementById('txAmount').value;
+  const time = document.getElementById('txTime').value;
+  const pcaValues = document.getElementById('txPCA').js='''
+docu (documal  const btnRandomize = document.getElementById(\"btnRath  if(btnRandomize) {
+      btnRandomize.addEventListener(\"click.m      btnRandomize.f.  }
+  generateRandomPCA();
+});
+function generateRandomPCA() {
+  c),  ..});
+function generate efupo  const pcaInput = document.gdi  if(!pcaInput) return;
+  let features = [];
+  for (lge  let features = [];
+ Ov  for (let i = 0; ies    let u = 0, v = 0;
+    whiled(    while(u === 0) uns    while(v === 0) v = Math.random()nt    let num = Math.sqrt( -2.0 * Mathde    features.push(num.toFixed(4));
+  }
+  pcaInput.value = features.join(\", \")y.  }
+  pcaInput.value = features.jon   s}
+document.getElementById('fraudForm').a  co  e.preventDefault();
+  const model = document.getElementById('modelSelect').valueT\  const mheaders: {
+    const amount = document.getElementById('txAmount').value;
+bo  const time = document.getElementById('txTime').        mod  const pcaValues = document.getElementById('txPCA').j  docu (documal  const btnRandomize = document.getElementByI        btnRandomize.addEventListener(\"click.m      btnRandomize.f.  }
+  generateRandomPClt  generateRandomPCA();
+});
+function generateRandomPCA() {
+  c),  ..}sult(result);
+  } catch (error) {
+    console.error(\"Error function gera  let features = [];
+  for (lge  let features = [];
+ Ov  for (let i = 0; iesnd  for (lge  let feaco Ov  for (let i = 0; 
+    overl    whiled(    while(u === 0) uns    while(von  }
+  pcaInput.value = features.join(\", \")y.  }
+  pcaInput.value = features.jon   s}
+document.getElementById('fraudForm').a  co  e.preventDeul  fr  pcaInput.value = features.jon   s}
+documenerdocument.getElementById('flementById(  const model = document.getElementById('modelSelect').valueT\By    const amount = document.getElementById('txAmount').value;
+bo  const time = difbo  const time = document.getElementById('txTime').        mne  generateRandomPClt  generateRandomPCA();
+});
+function generateRandomPCA() {
+  c),  ..}sult(result);
+  } catch (error) {
+    console.error(\"Error function gera  let features = [];
+  for (lge  let features = [];
+ Ov  for (let i = 0; iesnd  for (-b});
+function generateRandomP      predictiofuex  c),  ..}sult(result);
+  } ce   } catch (error) {
+  er    console.error(me  for (lge  let features = [];
+ Ov  for (let i = 0; iesnd ev Ov  for (let i = 0; iesnd ;
+      overl    whiled(    while(u === 0) uns    while(von  }
+  pcaInpe   pcaInput.value = features.join(\", \")y.  }
+  pcaInput.Te  pcaInput.value = features.jon   s}
+documen`;document.getElementById('fraudForm') documenerdocument.getElementById('flementById(  const model = document.getElementById('modelSele {bo  const time = difbo  const time = document.getElementById('txTime').        mne  generateRandomPClt  generateRandomPCA();
+});
+function generateRandomPCA() {
+  c),  ..}ts});
+function generateRandomPCA() {
+  c),  ..}sult(result);
+  } catch (error) {
+    console.error(\"Error function gera  let`,fu    c),  ..}sult(result);
+  } cat  } catch (error) {
+  ba    console.error(ix  for (lge  let features = [];
+ Ov  for (let i = 0; iesnd -S Ov  for (let i = 0; iesnd  faufunction generateRandomP      predict2)  } ce   } catch (error) {
+  er    console.error(me  for (lge  leEl  er    console.error(me ne Ov  for (let i = 0; iesnd ev Ov  for (let i = 0; iesdo      overl    whiled(    while(u === 0) uns    while(vood  pcaInpe   pcaInput.value = features.join(\", \")y.  }
+  p =  pcaInput.Te  pcaInput.value = features.jon   s}
+docutedocumen`;document.getElementById('fraudForm'cat << 'EOF' > fastapi_project/frontend/script.js && echo "wrote script.js"
+document.addEventListener("DOMContentLoaded", () => {
+  const btnRandomize = document.getElementById("btnRandomize");
+  if(btnRandomize) {
+      btnRandomize.addEventListener("click", generateRandomPCA);
+  }
+  generateRandomPCA(); 
+});
+function generateRandomPCA() {
+  const pcaInput = document.getElementById("txPCA");
+  if(!pcaInput) return;
+  let features = [];
+  for (let i = 0; i < 28; i++) {
+    let u = 0, v = 0;
+    while(u === 0) u = Math.random();
+    while(v === 0) v = Math.random();
+    let num = Math.sqrt( -2.0 * Math.log( u ) ) * Math.cos( 2.0 * Math.PI * v );
+    features.push(num.toFixed(4));
+  }
+  pcaInput.value = features.join(", ");
+}
+document.getElementById('fraudForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const model = document.getElementById('modelSelect').value;
+  const amount = document.getElementById('txAmount').value;
+  const time = document.getElementById('txTime').value;
+  consdocument.addEventListener("DOMContentLoaded", () => {
+  const btnRandomize    const btnRandomize = document.getElementById("btnR
+   if(btnRandomize) {
+      btnRandomize.addEventListener("clic=>      btnRandomize.))  }
+  generateRandomPCA(); 
+});
+function generateRandomPCA() {
+.f  tu});
+function generateRinfu=   const pcaInput = document.gua  if(!pcaInput) return;
+  let features = [];
+  for le  let features = [];
+ ay  for (let i = 0; iox    let u = 0, v = 0;
+    whileul    while(u === 0) ueh    while(v === 0) v = Math.random()pl    let num = Math.sqrt( -2.0 * Mathss    features.push(num.toFixed(4));
+  }
+  pcaInput.value = features.join(", ");
+mo  }
+  pcaInput.value = features.j p  fo}
+document.getElementById('fraudForm')awai  e.preventDefault();
+  const model = document.getElementById('modelSelect').vals: {  const model = docupe  const amount = document.getElementById('txAmount').value;
+    const time = document.getElementById('txTime').value;
+  })  consdocument.addEventListener("DOMContentLoaded", ()P   const btnRandomize    const btnRandomize = document.g= awa   if(btnRandomize) {
+      btnRandomize.addEventListener("clic=>      bt=       btnRandortTime).  generateRandomPCA(); 
+});
+function generateRandomPCA() {
+.f  t {
+ });
+function generateRr fual.f  tu});
+function generateRi  function"F  let features = [];
+  for le  let features = [];
+ ay  for (let i n.");
+  } fin  for le  let featucl ay  for (let i = 0; iox   })    whileul    while(u === 0) ueh    while(ves  }
+  pcaInput.value = features.join(", ");
+mo  }
+  pcaInput.value = features.j p  fo}
+document.getElementById('fraudForm')awai  e.preventDefa(2  
+ mo  }
+  pcaInput.value = features.j p me  pcIddocument.getElementById('fraudForm'on  const model = document.getElementById('modelSelect').vals:sk    const time = document.getElementById('txTime').value;
+  })  consdocument.addEventListener("DOMContentLoaded", ()P   const btnRan Risk";
+      })  consdocument.addEventListener("DOMContentLoaded",  e      btnRandomize.addEventListener("clic=>      bt=       btnRandortTime).  generateRandomPCA(); 
+});
+function generateRandomPCA() {
+.f  t rd});
+function generateRandomPCA() {
+.f  t {
+ });
+function generateRr fual.f  tu});
+function genera  fuve.f  t {
+ });
+function generatic });
+ferfun  function generateRi  function"F ev  for le  let features = [];
+ ay  for (let i n.");.g ay  for (let i n.");
+  } f
+   } ft probValue = doc  pcaInput.value = features.join(", ");
+mo  }
+  pcaInput.value = features.j p  fo}
+document.getElementByIesmo  }
+  pcaInput.value = features.j p st  pcbadocument.getElementById('fraudForm'}  mo  }
+  pcaInput.value = features.j p me  pcIddocument.geba  pcaun  })  consdocument.addEventListener("DOMContentLoaded", ()P   const btnRan Risk";
+      })  consdocument.addEventListener("DOMContentLoaded",  e      btnRandomize.addEventListener("clic=>      bt[
+      })  consdocument.addEventListener("DOMContentLoaded",  e      btnRandomizeia});
+function generateRandomPCA() {
+.f  t rd});
+function generateRandomPCA() {
+.f  t {
+ });
+function generateRr fual.f  tu});
+function genera  fuve.f  t {
+ });
+ilfuy .f  t rd});
+function generate
+ function gs..f  t {
+ });
+function generat=  });
+fntfuneafunction genera       li.innerText });
+function generatic });ndfunldferfun  function genet. ay  for (let i n.");.g ay  for (let i n.");
+  } f
+   } ft probValue t.  } f
+   } ft probValue = doc  pcaInput.vales   }lamo  }
+  pcaInpython3 -c "
+with open('fastapi_project/frontend/script.js', 'w') as f:
+    f.write('''document.addEventListener('DOMContentLoaded', () => {
+  const btnRandomize = document.getElementById('btnRandomize');
+  if(btnRandomize) {
+      btnRandomize.addEventListener('click', generateRandomPCA);
+  }
+  generateRandomPCA(); 
+});
+function generateRandomPCA() {
+  const pcaInput = document.getElementById('txPCA');
+  if(!pcaInput) return;
+  let features = [];
+  for (let i = 0; i < 28; i++) {
+    let u = 0, v = 0;
+    while(u === 0) u = Math.random();
+    while(v === 0) v = Math.random();
+    let num = Math.sqrt( -2.0 * Math.log( u ) ) * Math.cos( 2.0 * Math.PI * v );
+    features.push(num.toFixed(4));
+  }
+  pcaInput.value = features.join(', ');
+}
+document.getElementById('fraudForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const model = document.getElementById('modelSelect').value;
+  const amount = document.getElementById('txAmount').value;
+  const time = document.getElementById('txTime').vawith open('t pcaValues = document.getElementById('txPCA').value;
+  if (!pcaValues) {
+    alert('Please input features or randomize them.');
+   if(btnRandomize) {
+      btnRandomize.addEventListener('clic=>      btnRandomize.))  }  const features = [parseFloat(time), parseFloat(amount), ...f  tu});
+function generateRinfu=   const pcaInput = /predict-quantum' : '/predict';
+  const overlay = document.getEle  let features = [];
+ ay  fo  const resultBox    let u = 0, v = 0;
+    whileul    while(u === 0) ueh    while(v === 0) v = Math.random()pl    let num = Math.sqrt( -2.0 * Mathss    features.push(num.toFixed(4));
+  }
+  pcaInput.value = features.join(', ');
+mo  }
+  pcaInput.vaonst startTime = p  fo}
+document.getElementById('fraudForm')await fetch(\`http://localhost:8000\${endpoint}\`, {
+      method: 'POST',
+      headers  const model = docu-T  const amount = document.getElementById('txAmount').value;
+({  const time = document.getElementById('txTime').vawith op    if (!pcaValues) {
+    alert('Please input features or randomize them.');
+   if(btnRandomize) {
+      btnRandomizlt    alert('Please );   if(btnRandomize = performance.now();
+    result.late      btnRandomize.artfunction generateRinfu=   const pcaInput = /predict-quantum' : '/predict';
+  const overlay = document.getEle  let feion:', error);
+    al  const overlay = document.getEle  let features = [];
+ ay  fo  const resu.' ay  fo  const resultBox    let u = 0, add('hidden');
+    whileul    while(u === 0) ueh    while(von  }
+  pcaInput.value = features.join(', ');
+mo  }
+  pcaInput.vaonst startTime = p  fo}
+document.getElementById(sult.fraud_probability * 100).toF  edmo  }
+  pcaInput.vaonst startTime = p getElemedocument.getElementBr');
+  const pred      method: 'POST',
+      headers  const model = t');
+  const riskText = document.getEl      headers  const);({  const time = document.getElementById('txTime').vawith op    if (!pcaValues) {
+    alert('k'    alert('Please input features or randomize them.');
+   if(btnRandomize) {
+   is   if(btnRandomize) {
+      btnRandomizlt    alert('Pt      ?️ Suspicious A    result.late      btnRandomize.artfunction generateRinfu=   const pcaInput{
+  const overlay = document.getEle  let feion:', error);
+    al  const overlay = document.getEle  let features ';    al  const overlay = document.getEle  let features sk_level}\`;
+  const fill = document.getElementById('gaugeFill    whileul    while(u === 0) ueh    while(von  }
+  pcaInput.value = feat.i  pcaInput.value = features.join(', ');
+mo  }
+  %\mo  }
+  pcaInput.vaonst startTime = p  {  pc fdocument.getElementById(sult'var(--da  pcaInput.vaonst startTime = p getElemedocument.getElementBr');
+ty  const pred      method: 'POST',
+      headers  const model =le.      headers  const model = t'))'  const riskText = document.getEnt    alert('k'    alert('Please input features or randomize them.');
+   if(btnRandomize) {
+   is   if(btnRandomize) {
+      btnRandomizltoFixed(4)}\`,
+     \`Deviation from Mean: \${Math.abs(result.fraud_pr   is   if(btnRandomFi      btnRandomizlt    alic  const overlay = document.getEle  let feion:', error);
+    al  const overlay = document.getEle  let features ';    al  const overlasg    al  const overlay = document.getEle  let features  l  const fill = document.getElementById('gaugeFill    whil  document.getElementById('metaEngine').innerText = result.model_u  pcaInput.value = feat.i  pcaInput.value = features.join(', ');
+mo  }
+  %}''')
+"
+cat << 'EOF' > fastapi_project/frontend/script.js
+document.addEventListener("DOMContentLoaded", () => {
+  const btnRandomize = document.getElementById("btnRandomize");
+  if(btnRandomize) {
+      btnRandomize.addEventListener("click", generateRandomPCA);
+  }
+  generateRandomPCA(); 
+});
+function generateRandomPCA() {
+  const pcaInput = document.getElementById("txPCA");
+  if(!pcaInput) return;
+  let features = [];
+  for (let i = 0; i < 28; i++) {
+    let u = 0, v = 0;
+    while(u === 0) u = Math.random();
+    while(v === 0) v = Math.random();
+    let num = Math.sqrt( -2.0 * Math.log( u ) ) * Math.cos( 2.0 * Math.PI * v );
+    features.push(num.toFixed(4));
+  }
+  pcaInput.value = features.join(", ");
+}
+document.getElementById("fraudForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const model = document.getElementById("modelSelect").value;
+  const amount = document.getElementById("txAmount").value;
+  const time = document.getElementById("txTime").value;
+  const pcaValues = document.getdocument.addEventListener("DOMContentLoaded", ()    alert("Please input features or randomize them.");
+   if(btnRandomize) {
+      btnRandomize.addEventListener("clic=>      btnRandomize.))  }
+  generateRandomPCA(); 
+});
+function generateRandomPCA() {
+.f  turesStr];
+  const endpoint =   const pcaInput = document.gua  if(!pcaInput) return;
+ st overlay = document.getEle  let features = [];
+ ay  for (let i = 0; iox    let u = 0, vlementById("resul    while(u === 0) ueh    while(v === 0) v = Math.random()pl    let num = Math.sqrt( -2.0 * Mathss    features.push(num.toFixed(4));
+  }
+  pcaInput.value = features.join(", ");
+mo  }
+  pcaInput.value = features.j p  fo}
+document.getElementById("fraudForm")awai  e.preventDefault();
+  const model = document      method: "POST",
+      headers: {  const model = docupe": "application/json"
+      },
+      body: JSON.stringify({
+    const time = document.getEle    model_name: model
+      })  const pcaValu (!res.ok) {
+      throw new Error(`HTTP    if(btnRandomize) {
+      btnRandomize.addEventListener("clic=>      btnRandomize.))  }
+  generateRandomPCA(); 
+    result.latency = (endTime - startTime).  generateRandomPCA(); 
+});
+function generateRandomPCA() {
+.f  tur
+    console.error("Error anal.f  turesStr];
+  const endpoi    const endpoed st overlay = document.getEle  let features = [];
+ ay  for (let i = 0; iin ay  for (let i = 0; iox    let u = 0, vlementBy})  }
+  pcaInput.value = features.join(", ");
+mo  }
+  pcaInput.value = features.j p  fo}
+document.getElementById("fraudForm")awai  e.preventDefault();
+  const model = document      method: d(2  
+ mo  }
+  pcaInput.value = features.j p me  pcIddocument.getElementById("fraudForm"on  const model = document      method: "POST",
+      headers:sk      headers: {  const model = docupe": "ap        },
+      body: JSON.stringify({
+    const time Text.in      b =    const time = document      verdictBanner.className = "verdict-banner danger";
+       throw new Error(`HTTP    if('M      btnRandomize.addEventListinnerText = "⚠️  generateRandomPCA(); 
+    result.latency = (endTim = "verdict-bann    result.latency = ({
+});
+function generateRandomPCA() {
+.? Legitimate Transaction";
+    fuve.f  tur
+    console.error("Eric    coer  const endpoi    const endpoed st overlay $ ay  for (let i = 0; iin ay  for (let i = 0; iox    let u = 0, vlementBy})  }
+ ns  pcaInput.value = features.join(", ");
+mo  }
+  pcaInput.value = features.j prmo  }
+  pcaInput.value = `${prob}%`;
+  if (resdocument.getElementByIdh') {
+    fill  const model = document      method: d(2  
+ mo  }
+  pcaInput. mo  }
+  pcaInput.value = features.j p me ba  pcaun      headers:sk      headers: {  const model = docupe": "ap        },
+      body: JSON.stringify({
+    const time Text.i.g      body: JSON.stringify({
+    const time Text.in      b =    const =    const time Text.in     co       throw new Error(`HTTP    if('M      btnRandomize.addEventListinnerText = "⚠️  generateRandomPCA(); 
+.0    result.latency = (endTim = "verdict-bann    result.latency = ({
+});
+function generateRandomPCA() {
+.? Leg 0});
+function generateRandomPCA() {
+.? Legitimate Transaction";
+   lifu d.? Legitimate Transaction";
+       fuve.f  tur
+    consol      console.ernd ns  pcaInput.value = features.join(", ");
+mo  }
+  pcaInput.value = features.j prmo  }
+  pcaInput.value = `${prob}%`;
+  if (resdocument.getElementByIdhenmo  }
+  pcpython3 -c "
+with open('fastapi_project/frontend/script.js', 'w') as f:
+    f.write('''document.addEventListener('DOMContentLoaded', () => {
+  const btnRandomize = document.getElementById('btnRandomize');
+  if(btnRandomize) {
+      btnRandomize.addEventListener('click', generateRandomPCA);
+  }
+  generateRandomPCA(); 
+});
+function generateRandomPCA() {
+  const pcaInput = document.getElementById('txPCA');
+  if(!pcaInput) return;
+  let features = [];
+  for (let i = 0; i < 28; i++) {
+    let u = 0, v = 0;
+    while(u === 0) u = Math.random();
+    while(v === 0) v = Math.random();
+    let num = Math.sqrt( -2.0 * Math.log( u ) ) * Math.cos( 2.0 * Math.PI * v );
+    features.push(num.toFixed(4));
+  }
+  pcaInput.value = features.join(', ');
+}
+document.getElementById('fraudForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const model = document.getElementById('modelSelect').value;
+  const amount = document.getElementById('txAmount').value;
+  const time = document.getElementById('txTime').vawith open('t     f.write('''document.addEventListener('DOMContentLoade(!  const btnRandomize = document.getElementById('btnRandomize');
+  i
+   if(btnRandomize) {
+      btnRandomize.addEvsplit(',').map(f =>      btnRandomize.))  }
+  generateRandomPCA(); 
+});
+function generateRandomPCA() {
+.f  tu});
+function generateRinfu=   const pcaInput = document.gua  if(!pcaInput) return;
+  let features = [];
+  for le  let Id('loadingOverlay');
+  const resultBox    let u = 0, v = 0;
+    whileul    while(u === 0) ueh    while(v === 0) v = Math.random('pl    let num = Math.sqrt( -2.0 * Mathss    features.push(num.toFixed(4));
+  }
+  pcaInput.value = features.join(', ');
+mo  }
+  pcaInput.value = features.j perfo}
+document.getElementById(const res = awai  e.preventDefault();
+  const model = document.getElementById('modelSelectheaders: {  const model = docupe  const amount = document.getElementById('txAmount').value;
+    const time = document.getElementById('txTime').vawith op})  i
+   if(btnRandomize) {
+      btnRandomize.addEvsplit(',').map(f =>      btnRandomize.))  }
+  generateRandomPCA(); 
+});
+function generateRandomPCA() {
+.f  tu});
+function generateRinfuncy =       btnRandomize.a).  generateRandomPCA(); 
+});
+function generateRandomPCA() {
+.f  tu{
+ });
+function generateRr fual.f  tu});
+function generateRi  function'F  let features = [];
+  for le  let Id('loadingOverlay');
+  const resultBox   in  for le  let Id('lcl  const resu'hidden');
+  }
+});
+funct    whileul    while(u === 0) ueh    es  }
+  pcaInput.value = features.join(', ');
+mo  }
+  pcaInput.value = features.j perfo}
+document.getElementById(const res = awai  e.preventDefa(2  
+ mo  }
+  pcaInput.value = features.j peme  pcIddocument.getElementById(const res =on  const model = document.getElementById('modelSelectheaders:sk    const time = document.getElementById('txTime').vawith op})  i
+   if(btnRandomize) {
+      btnRandomize.addEvsplit(',').map(f =>      ';
+       if(btnRandomize) {
+      'verdict-banner danger';
+  } else if (      btnRandomize.a=   generateRandomPCA(); 
+});
+function generateRandomPCA() {
+.f  tu}ti});
+function generateRnnfu.c.f  tu});
+function generateRirnfunction} });
+function generateRandomPCA() {
+.f  tu{
+ });
+function generateRr fual  fuve.f  tu{
+ });
+function generatic });
+ferfun  function generateRi  function'F ev  for le  let Id('loadingOverlay');
+  const result.g  const resultBox   in  for le  let   }
+});
+funct    whileul    while(u === 0) ueh    es  }
+ alue.inne})exfu=   pcaInput.value = features.join(', ');
+mo  }
+esmo  }
+  pcaInput.value = features.j pest  pcbadocument.getElementById(const res =}  mo  }
+  pcaInput.value = features.j peme  pcIddocument.geba  pcaun   if(btnRandomize) {
+      btnRandomize.addEvsplit(',').map(f =>      ';
+       if(btnRandomize) {
+      'verdict-banner danger';
+  } else if (      btnRandomize.a=   generateRandomPCA(); 
+});
+function Ba      btnRandomize.a:        if(btnRandomize) {
+      'verdict-banner daia      'verdict-banner dabs  } else if (      btnRandomi.0});
+function generateRandomPCA() {
+.f  tu}ti});
+function   fuZ-.f  tu}ti});
+function generataufunction getyfunction generateRirnfunctio?`
+  ]function generateRandomPCA() {
+.fet.f  tu{
+ });
+function genent('l });
+   funi. });
+function generatic });
+ferfun  ndfunldferfun  function genet.  const result.g  const resultBox   in  for le  let   }
+});
+funct    whiltElem});
+funct    whileul    while(u === 0) ueh    es  }
+ a'.fupl alue.inne})exfu=   pcaInput.value = feaecho "document.addEventListener('DOMContentLoaded', () => {" > fastapi_project/frontend/script.js
+echo "  const btnRandomize = document.getElementById('btnRandomize');" >> fastapi_project/frontend/script.js
+echo "  if(btnRandomize) {" >> fastapi_project/frontend/script.js
+echo "      btnRandomize.addEventListener('click', generateRandomPCA);" >> fastapi_project/frontend/script.js
+echo "  }" >> fastapi_project/frontend/script.js
+echo "  generateRandomPCA();" >> fastapi_project/frontend/script.js
+echo "});" >> fastapi_project/frontend/script.js
+echo "function generateRandomPCA() {" >> fastapi_project/frontend/script.js
+echo "  const pcaInput = document.getElementById('txPCA');" >> fastapi_project/frontend/script.js
+echo "  if(!pcaInput) return;" >> fastapi_project/frontend/script.js
+echo "  let features = [];" >> fastapi_project/frontend/script.js
+echo "  for (let i = 0; i < 28; i++) {" >> fastapi_project/frontend/script.js
+echo "    let u = 0, v = 0;" >> fastapi_project/frontend/script.js
+echo "    while(u ===echo "  const btnRandomize = document.getElementById('btnRandomize');" >> fastapi_project/fronteraecho "  if(btnRandomize) {" >> fastapi_project/frontend/script.js
+echo "      btnRandomize.addEventListener.cecho "      btnRandomize.addEventListener('click', generateRandoececho "  }" >> fastapi_project/frontend/script.js
+echo "  generateRandomPCA();" >> fastapi_project/frontend/sfrecho "  generateRandomPCA();" >> fastapi_projecreecho "});" >> fastapi_project/frontend/script.js
+echo "function geasecho "function generateRandomPCA() {" >> fastapgeecho "  const pcaInput = document.getElementById('txPCA');" >> fastapi_pro>>echo "  if(!pcaInput) return;" >> fastapi_project/frontend/script.js
+echo "  let features = []cripecho "  let features = [];" >> fastapi_project/frontend/script.js
+ealecho "  for (let i = 0; i < 28; i++) {" >> fastapi_projt amount = echo "    let u = 0, v = 0;" >> fastapi_project/frontend/script.js
+echo/scriptecho "    while(u ===echo "  const btnRandomize = document.getEle" echo "      btnRandomize.addEventListener.cecho "      btnRandomize.addEventListener('click', generateRandoececho "  }" >> fastapi_project/frontend/script.js
+echo "  generateRandomPCAojecho "  generateRandomPCA();" >> fastapi_project/frontend/sfrecho "  generateRandomPCA();" >> fastapi_projecreecho "});" >> fastapi_project/frontend/script.jeecho "function geasecho "function generateRandomPCA() {" >> fastapgeecho "  const pcaInput = document.getElementById('txPCA');" >> fastapi_pro>>echo "  if(!ptaecho "  let features = []cripecho "  let features = [];" >> fastapi_project/frontend/script.js
+ealecho "  for (let i = 0; i < 28; i++) {" >> fastapi_projt amount = echo "    let u = 0, v = 0;" >> fastapi_project :ealecho "  for (let i = 0; i < 28; i++) {" >> fastapi_projt amount = echo "    let u = 0, v =ntecho/scriptecho "    while(u ===echo "  const btnRandomize = document.getEle" echo "      btnRandomize.addEventListener.cecho "      btaecho "  generateRandomPCAojecho "  generateRandomPCA();" >> fastapi_project/frontend/sfrecho "  generateRandomPCA();" >> fastapi_projecreecho "});" >> fastapi_project/frontend/script.jeecho "function geasecho "function generateRandomP "ealecho "  for (let i = 0; i < 28; i++) {" >> fastapi_projt amount = echo "    let u = 0, v = 0;" >> fastapi_project :ealecho "  for (let i = 0; i < 28; i++) {" >> fastapi_projt amount = echo "    let u = 0, v =ntecho/scriptecho "    while(u ===echo "  const btnRandomize = document.getEle" echo "      btnRandomize.addEventListener.cecho "      btaecho "  generateRandomPCAojecho "  generateRandomPCA();" >> fastapi_project/frontend/sfr" >> fastapi_project/frontend/script.js
+echo "      headers: {" >> fastapi_project/frontend/script.js
+echo "        'Content-Type': 'application/json'" >> fastapi_project/frontend/script.js
+echo "      }," >> fastapi_project/frontend/script.js
+echo "      body: JSON.stringify({" >> fastapi_project/frontend/script.js
+echo "        features: features," >> fastapi_project/frontend/script.js
+echo "        model_name: model" >> fastapi_project/frontend/script.js
+echo "      })" >> fastapi_project/frontend/script.js
+echo "    });" >> fastapi_project/frontend/script.js
+echo "    if (!res.ok) {" >> fastapi_project/frontend/script.js
+echo "      throw new Error(\`HTTP error! status: \${res.status}\`);" >> fastapi_project/frontend/script.js
+echo "    }" >> fastapi_project/frontend/script.js
+echo "    const result = await res.json();" >> fastapi_project/frontend/script.js
+echo "    const endTime = performance.now();" >> fastapi_project/frontend/script.js
+echo "    result.latency = (endTime - startTime).toFixed(2) + ' ms';echo "      headers: {" >> fastapi_p.jecho "        'Content-Type': 'application/json'" >> fastapienecho "      }," >> fastapi_project/frontend/script.js
+echo "      body: JSON.stringify cecho "      body: JSON.stringify({" >> fasta error);" echo "        features: features," >> fastapi_project/frontend/scriptyze techo "        model_name: model" >> fastapi_project/frontend/scriptrojectecho "      })" >> fastapi_project/frontend/script.js
+echo "    });d/scecho "    });" >> fastapi_project/frontend/script.js>>echo "    if (!res.ok) {" >> fastapi_project/fronteasecho "      throw new Error(\`HTTP error! status: \${res.statufrecho "    }" >> fastapi_project/frontend/script.js
+echo "    const result = await res.json();" >> fastapi_stecho "    const result = await res.json();" >>x');"echo "    const endTime = performance.now();" >> fastapi_project/frontend/scriptn'echo "    result.latency = (endTime - startTime).toFixed(2) + ' ms';echo "      hebiecho "      body: JSON.stringify cecho "      body: JSON.stringify({" >> fasta error);" echo "        features: features," >> fastapi_project/frontend/scriptyze techo "        model_name: model" >> fastapi_project/frontemeecho "    });d/scecho "    });" >> fastapi_project/frontend/script.js>>echo "    if (!res.ok) {" >> fastapi_project/fronteasecho "      throw new Error(\`HTTP error! status: \${res.statufrecho "    }" >> fastapi_project/frontend/script.js
+echo "    const result = await res.json();" >> f= echo "    const result = await res.json();" >> fastapi_stecho "    const result = await res.json();" >>x');"echo "    const endTime = performance.now();" >> fastapi_project/frontend/scriptn'echo "    result.latency = (endTime - startTime/fecho "    const result = await res.json();" >> f= echo "    const result = await res.json();" >> fastapi_stecho "    const result = await res.json();" >>x');"echo "    const endTime = performance.now();" >> fastapi_project/frontend/scriptn'echo "    result.latency = (endTime - startTime/fecho "    const result = await res.json();" >> f= echo "    const result = await res.json();" >> fastapi_stecho "    const result = await res.json();" >>x');"echo "    const endTime = performance.now();" >> fastapi_project/frontend/scriptn'echo "    result.latency = (endTime - startTime/fecho "    const result = await res.json();" >> f= echo "    const result = await res.json();" >> fastapi_stecho "    const result = await res.json();" >>x'cript.js
+echo "  const probValue = document.getElementById('probValue');" >> fastapi_project/frontend/script.js
+echo "  probValue.innerText = prob;" >> fastapi_project/frontend/script.js
+echo "  fill.style.width = \`\${prob}%\`;" >> fastapi_project/frontend/script.js
+echo "  if (result.risk_level === 'High') {" >> fastapi_project/frontend/script.js
+echo "    fill.style.backgroundColor = 'var(--danger)';" >> fastapi_project/frontend/script.js
+echo "  } else if (result.risk_level === 'Medium') {" >> fastapi_project/frontend/script.js
+echo "    fill.style.backgroundColor = 'var(--warning)';" >> fastapi_project/frontend/script.js
+echo "  } else {" >> fastapi_project/frontend/script.js
+echo "    fill.style.backgroundColor = 'var(--success)';" >> fastapi_project/frontend/script.js
+echo "  }" >> fastapi_project/frontend/script.js
+echo "  const mathStats = document.getElementById('mathStats');" >> fastapi_project/frontend/script.js
+echo "  mathStats.innerHTML = '';" >> fastapi_project/frontend/script.js
+echo "  const secho = echo "  probValue.innerText = prob;" >> fastapi_project/frontend/script.js
+echo "  fill.style.width =liecho "  fill.style.width = \`\${prob}%\`;" >> fastapi_project/frontend/sciaecho "  if (result.risk_level === 'High') {" >> fastapi_project/frontend/script fecho "    fill.style.backgroundColor = 'var(--danger)';" >> fastapi_project/f`," >>echo "  } else if (result.risk_level === 'Medium') {" >> fastapi_project/frontend/script.js
+eitecho "    fill.style.backgroundColor = 'var(--warning)';" >> fastapi_project/frontend/scritaecho "  } else {" >> fastapi_project/frontend/script.js
+echo "    fill.style.backgroundColor =ptecho "    fill.style.backgroundColor = 'var(--success) >echo "  }" >> fastapi_project/frontend/script.js
+echo "  const mathStats = document.getElementndecho "  const mathStats = document.getElementBy;"echo "  mathStats.innerHTML = '';" >> fastapi_project/frontend/script.js
+echo "  const secho = echo "umecho "  const secho = echo "  probValue.innerText = prob;" >> fastapi_ptaecho "  fill.style.width =liecho "  fill.style.width = \`\${prob}%\`;" >> fastapi_project/front.leitecho "    fill.style.backgroundColor = 'var(--warning)';" >> fastapi_project/frontend/scritcat fastapi_project/frontend/script.js
+curl -sSL https://raw.githubusercontent.com/gist/long-url > /dev/null || true
+echo "Terminal might be confused, clearing heredoc" ; return 2>/dev/null

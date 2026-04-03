@@ -16,6 +16,12 @@ from utils.classical_models import (
     load_model as load_classical_model,
     predict as classical_predict,
 )
+from utils.fraud_pipeline import (
+    FRAUD_ALGORITHMS,
+    train_fraud_model_from_csv,
+    load_fraud_model,
+    predict_fraud,
+)
 from utils.quantum_models import (
     QUANTUM_ALGORITHMS,
     train_quantum_model,
@@ -35,6 +41,16 @@ CORS(app)
 MODELS_DIR = os.path.join(os.path.dirname(__file__), "models")
 
 
+def _to_bool(value, default=False):
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        return value.strip().lower() in {"1", "true", "yes", "y", "on"}
+    return bool(value)
+
+
 @app.route("/", methods=["GET"])
 def index():
     return jsonify({
@@ -43,6 +59,8 @@ def index():
             "/algorithms": "GET — List available algorithms",
             "/train": "POST — Train a model",
             "/predict": "POST — Make predictions",
+            "/train-fraud": "POST — Train a fraud model from CSV dataset",
+            "/predict-fraud": "POST — Predict fraud probabilities using a saved fraud model",
             "/models": "GET — List saved models",
             "/model-info/<filename>": "GET — Get model metadata",
             "/delete-model/<filename>": "DELETE — Delete a saved model",
@@ -57,6 +75,14 @@ def list_algorithms():
     return jsonify({
         "classical": CLASSICAL_ALGORITHMS,
         "quantum": QUANTUM_ALGORITHMS,
+        "fraud_detection": {
+            k: {
+                "name": v["name"],
+                "type": "classification",
+                "description": "Imbalance-aware fraud detection model.",
+            }
+            for k, v in FRAUD_ALGORITHMS.items()
+        },
     })
 
 
@@ -247,6 +273,91 @@ def predict_endpoint():
         return jsonify({"error": str(e)}), 500
 
 
+@app.route("/train-fraud", methods=["POST"])
+def train_fraud_endpoint():
+    """Train fraud model from a real CSV dataset path."""
+    data = request.get_json() or {}
+    csv_path = data.get("csv_path")
+    algorithm = data.get("algorithm", "random_forest")
+    target_column = data.get("target_column", "Class")
+    cv_folds = int(data.get("cv_folds", 5))
+    run_comparison = _to_bool(data.get("run_comparison", True), default=True)
+    auto_select_best = _to_bool(data.get("auto_select_best", False), default=False)
+    filename = data.get("filename")
+
+    if not csv_path:
+        return jsonify({"error": "csv_path is required"}), 400
+
+    # Accept absolute path or workspace-relative path.
+    if not os.path.isabs(csv_path):
+        csv_path = os.path.join(os.path.dirname(__file__), csv_path)
+
+    try:
+        result = train_fraud_model_from_csv(
+            csv_path=csv_path,
+            algorithm=algorithm,
+            target_column=target_column,
+            cv_folds=cv_folds,
+            run_comparison=run_comparison,
+            auto_select_best=auto_select_best,
+            filename=filename,
+        )
+        artifact = result["artifact"]
+
+        return jsonify({
+            "success": True,
+            "message": "Fraud model trained and saved successfully",
+            "model_file": result["model_file"],
+            "model_name": artifact["model_name"],
+            "model_type": artifact["model_type"],
+            "algorithm": artifact["algorithm"],
+            "target_column": artifact["target_column"],
+            "metrics": artifact["metrics"],
+            "feature_importance": artifact.get("feature_importance", []),
+            "comparison_report": artifact.get("comparison_report"),
+            "training_time": artifact["training_time"],
+            "n_train_samples": artifact["n_train_samples"],
+            "n_validation_samples": artifact["n_validation_samples"],
+            "n_test_samples": artifact["n_test_samples"],
+            "n_features": artifact["n_features"],
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/predict-fraud", methods=["POST"])
+def predict_fraud_endpoint():
+    """Predict fraud labels and probabilities using a saved fraud artifact."""
+    data = request.get_json() or {}
+    model_file = data.get("model_file")
+    records = data.get("records")
+    input_data = data.get("input_data")
+
+    if not model_file:
+        return jsonify({"error": "model_file is required"}), 400
+
+    filepath = os.path.join(MODELS_DIR, model_file)
+    if not os.path.exists(filepath):
+        return jsonify({"error": f"Model file '{model_file}' not found"}), 404
+
+    try:
+        model_data = load_fraud_model(filepath)
+        prediction_output = predict_fraud(model_data=model_data, records=records, input_data=input_data)
+
+        return jsonify({
+            "success": True,
+            "model_name": model_data.get("model_name", "Fraud Model"),
+            "model_type": model_data.get("model_type", "fraud_detection"),
+            "algorithm": model_data.get("algorithm", "unknown"),
+            "predictions": prediction_output["predictions"],
+            "probabilities": prediction_output["probabilities"],
+            "threshold": prediction_output["threshold"],
+            "top_risk_contributors": prediction_output.get("top_risk_contributors", []),
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
 @app.route("/models", methods=["GET"])
 def list_models():
     """List all saved model files (.pkl and .model directories)."""
@@ -315,6 +426,9 @@ def model_info(filename):
             "algorithm": model_data.get("algorithm"),
             "task_type": model_data.get("task_type"),
             "metrics": model_data.get("metrics"),
+            "feature_order": model_data.get("feature_order", []),
+            "feature_importance": model_data.get("feature_importance", []),
+            "comparison_report": model_data.get("comparison_report"),
             "training_time": model_data.get("training_time"),
             "n_train_samples": model_data.get("n_train_samples"),
             "n_test_samples": model_data.get("n_test_samples"),

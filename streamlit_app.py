@@ -137,7 +137,7 @@ def api_call(endpoint, method="GET", data=None):
 
         return resp.json()
     except requests.exceptions.ConnectionError:
-        st.error("⚠️ Cannot connect to Flask backend. Make sure `python app.py` is running on port 5000.")
+        st.error("⚠️ Cannot connect to Flask backend. Make sure `python app.py` is running on port 5002.")
         return None
     except Exception as e:
         st.error(f"API Error: {str(e)}")
@@ -184,11 +184,12 @@ if page == "🏠 Home":
     models_resp = api_call("/models")
     algos_resp = api_call("/algorithms")
 
-    col1, col2, col3, col4 = st.columns(4)
+    col1, col2, col3, col4, col5 = st.columns(5)
 
     total_models = 0
     classical_count = 0
     quantum_count = 0
+    fraud_count = 0
     best_accuracy = 0.0
 
     if models_resp and "models" in models_resp:
@@ -196,6 +197,7 @@ if page == "🏠 Home":
         total_models = len(models)
         classical_count = sum(1 for m in models if m.get("model_type") == "classical")
         quantum_count = sum(1 for m in models if m.get("model_type") == "quantum")
+        fraud_count = sum(1 for m in models if m.get("model_type") == "fraud_detection")
         for m in models:
             acc = m.get("metrics", {}).get("accuracy", 0)
             if acc > best_accuracy:
@@ -208,12 +210,14 @@ if page == "🏠 Home":
     with col3:
         st.metric("Quantum Models", quantum_count)
     with col4:
+        st.metric("Fraud Models", fraud_count)
+    with col5:
         st.metric("Best Accuracy", f"{best_accuracy:.2%}" if best_accuracy > 0 else "N/A")
 
     st.markdown("---")
 
     # Algorithm cards
-    col_a, col_b = st.columns(2)
+    col_a, col_b, col_c = st.columns(3)
 
     with col_a:
         st.markdown("### 🧮 Classical Algorithms")
@@ -226,6 +230,13 @@ if page == "🏠 Home":
         st.markdown("### ⚛️ Quantum Algorithms")
         if algos_resp:
             for key, info in algos_resp.get("quantum", {}).items():
+                with st.expander(f"**{info['name']}** — _{info['type']}_"):
+                    st.write(info["description"])
+
+    with col_c:
+        st.markdown("### 💳 Fraud Algorithms")
+        if algos_resp:
+            for key, info in algos_resp.get("fraud_detection", {}).items():
                 with st.expander(f"**{info['name']}** — _{info['type']}_"):
                     st.write(info["description"])
 
@@ -244,109 +255,188 @@ if page == "🏠 Home":
 elif page == "🔧 Train Model":
     render_header()
     st.markdown("## 🔧 Train a New Model")
+    classic_tab, fraud_tab = st.tabs(["Classical / Quantum", "Fraud Detection"])
 
-    col_left, col_right = st.columns([1, 1])
+    with classic_tab:
+        col_left, col_right = st.columns([1, 1])
 
-    with col_left:
-        st.markdown("### Configuration")
+        with col_left:
+            st.markdown("### Configuration")
 
-        model_type = st.selectbox("Model Category", ["classical", "quantum"], format_func=lambda x: "🧮 Classical" if x == "classical" else "⚛️ Quantum")
+            model_type = st.selectbox("Model Category", ["classical", "quantum"], format_func=lambda x: "🧮 Classical" if x == "classical" else "⚛️ Quantum")
 
-        algos_resp = api_call("/algorithms")
-        algo_options = {}
-        if algos_resp:
-            algo_dict = algos_resp.get(model_type, {})
-            algo_options = {k: v["name"] for k, v in algo_dict.items()}
+            algos_resp = api_call("/algorithms")
+            algo_options = {}
+            if algos_resp:
+                algo_dict = algos_resp.get(model_type, {})
+                algo_options = {k: v["name"] for k, v in algo_dict.items()}
 
-        algorithm = st.selectbox(
-            "Algorithm",
-            list(algo_options.keys()),
-            format_func=lambda x: algo_options.get(x, x),
-        )
+            algorithm = st.selectbox(
+                "Algorithm",
+                list(algo_options.keys()),
+                format_func=lambda x: algo_options.get(x, x),
+            )
 
-        st.markdown("### Data Settings")
-        n_samples = st.slider("Number of Samples", min_value=1000, max_value=3000, value=1500, step=100)
-        n_features = st.slider("Number of Features", min_value=2, max_value=30, value=10, step=1)
-        n_classes = st.slider("Number of Classes", min_value=2, max_value=5, value=2, step=1)
+            st.markdown("### Data Settings")
+            n_samples = st.slider("Number of Samples", min_value=1000, max_value=3000, value=1500, step=100)
+            n_features = st.slider("Number of Features", min_value=2, max_value=30, value=10, step=1)
+            n_classes = st.slider("Number of Classes", min_value=2, max_value=5, value=2, step=1)
 
-        custom_name = st.text_input("Custom Model Name (optional)", placeholder="e.g., my_rf_model")
+            custom_name = st.text_input("Custom Model Name (optional)", placeholder="e.g., my_rf_model")
+            train_btn = st.button("🚀 Train Model", type="primary", use_container_width=True)
 
-        train_btn = st.button("🚀 Train Model", type="primary", use_container_width=True)
-
-    with col_right:
-        st.markdown("### Data Preview")
-
-        # Show a sample of the generated data
-        preview_resp = api_call("/generate-data", method="POST", data={
-            "task_type": "classification",
-            "n_samples": n_samples,
-            "n_features": n_features,
-            "n_classes": n_classes,
-        })
-
-        if preview_resp:
-            summary = preview_resp.get("summary", {})
-            st.markdown(f"**Samples:** {summary.get('n_samples', 'N/A')} &nbsp;|&nbsp; **Features:** {summary.get('n_features', 'N/A')}")
-
-            preview_df = pd.DataFrame(preview_resp.get("preview", []))
-            if not preview_df.empty:
-                st.dataframe(preview_df.head(5), use_container_width=True)
-
-            # Feature distribution plot
-            if preview_resp.get("summary", {}).get("feature_stats"):
-                stats = summary["feature_stats"]
-                means = list(stats["mean"].values())[:10]
-                names = list(stats["mean"].keys())[:10]
-                fig = px.bar(
-                    x=names, y=means,
-                    labels={"x": "Feature", "y": "Mean Value"},
-                    title="Feature Means (first 10)",
-                    color_discrete_sequence=["#667eea"],
-                )
-                fig.update_layout(
-                    plot_bgcolor="rgba(0,0,0,0)",
-                    paper_bgcolor="rgba(0,0,0,0)",
-                    font_color="#8892b0",
-                    height=300,
-                )
-                st.plotly_chart(fig, use_container_width=True)
-
-    # Train action
-    if train_btn:
-        with st.spinner("🔄 Training model... Please wait."):
-            payload = {
-                "model_type": model_type,
-                "algorithm": algorithm,
+        with col_right:
+            st.markdown("### Data Preview")
+            preview_resp = api_call("/generate-data", method="POST", data={
+                "task_type": "classification",
                 "n_samples": n_samples,
                 "n_features": n_features,
                 "n_classes": n_classes,
-            }
-            if custom_name.strip():
-                payload["filename"] = custom_name.strip()
+            })
 
-            result = api_call("/train", method="POST", data=payload)
+            if preview_resp:
+                summary = preview_resp.get("summary", {})
+                st.markdown(f"**Samples:** {summary.get('n_samples', 'N/A')} &nbsp;|&nbsp; **Features:** {summary.get('n_features', 'N/A')}")
 
-        if result and result.get("success"):
-            st.markdown(f'<div class="success-box">✅ Model trained successfully! Saved as <b>{result["model_file"]}</b></div>', unsafe_allow_html=True)
+                preview_df = pd.DataFrame(preview_resp.get("preview", []))
+                if not preview_df.empty:
+                    st.dataframe(preview_df.head(5), use_container_width=True)
 
-            st.markdown("### 📊 Training Results")
-            r1, r2, r3 = st.columns(3)
-            with r1:
-                st.metric("Training Time", f"{result['training_time']:.4f}s")
-            with r2:
-                st.metric("Train Samples", result["n_train_samples"])
-            with r3:
-                st.metric("Test Samples", result["n_test_samples"])
+                if preview_resp.get("summary", {}).get("feature_stats"):
+                    stats = summary["feature_stats"]
+                    means = list(stats["mean"].values())[:10]
+                    names = list(stats["mean"].keys())[:10]
+                    fig = px.bar(
+                        x=names, y=means,
+                        labels={"x": "Feature", "y": "Mean Value"},
+                        title="Feature Means (first 10)",
+                        color_discrete_sequence=["#667eea"],
+                    )
+                    fig.update_layout(
+                        plot_bgcolor="rgba(0,0,0,0)",
+                        paper_bgcolor="rgba(0,0,0,0)",
+                        font_color="#8892b0",
+                        height=300,
+                    )
+                    st.plotly_chart(fig, use_container_width=True)
 
-            st.markdown("### 📈 Metrics")
-            metrics = result.get("metrics", {})
-            mcols = st.columns(len(metrics))
-            for i, (key, val) in enumerate(metrics.items()):
-                with mcols[i]:
-                    display_val = f"{val:.4f}" if isinstance(val, float) else str(val)
-                    st.metric(key.replace("_", " ").title(), display_val)
-        elif result:
-            st.markdown(f'<div class="error-box">❌ Error: {result.get("error", "Unknown error")}</div>', unsafe_allow_html=True)
+        if train_btn:
+            with st.spinner("🔄 Training model... Please wait."):
+                payload = {
+                    "model_type": model_type,
+                    "algorithm": algorithm,
+                    "n_samples": n_samples,
+                    "n_features": n_features,
+                    "n_classes": n_classes,
+                }
+                if custom_name.strip():
+                    payload["filename"] = custom_name.strip()
+
+                result = api_call("/train", method="POST", data=payload)
+
+            if result and result.get("success"):
+                st.markdown(f'<div class="success-box">✅ Model trained successfully! Saved as <b>{result["model_file"]}</b></div>', unsafe_allow_html=True)
+                st.markdown("### 📊 Training Results")
+                r1, r2, r3 = st.columns(3)
+                with r1:
+                    st.metric("Training Time", f"{result['training_time']:.4f}s")
+                with r2:
+                    st.metric("Train Samples", result["n_train_samples"])
+                with r3:
+                    st.metric("Test Samples", result["n_test_samples"])
+
+                st.markdown("### 📈 Metrics")
+                metrics = result.get("metrics", {})
+                mcols = st.columns(len(metrics))
+                for i, (key, val) in enumerate(metrics.items()):
+                    with mcols[i]:
+                        display_val = f"{val:.4f}" if isinstance(val, float) else str(val)
+                        st.metric(key.replace("_", " ").title(), display_val)
+            elif result:
+                st.markdown(f'<div class="error-box">❌ Error: {result.get("error", "Unknown error")}</div>', unsafe_allow_html=True)
+
+    with fraud_tab:
+        st.markdown("### 💳 Train Fraud Model (Real CSV)")
+        algos_resp = api_call("/algorithms") or {}
+        fraud_algos = algos_resp.get("fraud_detection", {})
+        fraud_algo_options = {k: v.get("name", k) for k, v in fraud_algos.items()}
+
+        csv_path = st.text_input("Dataset CSV Path", value="data/creditcard.csv", key="fraud_csv_path")
+        target_column = st.text_input("Target Column", value="Class", key="fraud_target")
+        default_algo_idx = 0 if fraud_algo_options else None
+        algorithm = st.selectbox(
+            "Fraud Algorithm",
+            list(fraud_algo_options.keys()),
+            index=default_algo_idx,
+            format_func=lambda x: fraud_algo_options.get(x, x),
+            key="fraud_algorithm",
+        ) if fraud_algo_options else None
+
+        c1, c2, c3 = st.columns(3)
+        with c1:
+            cv_folds = st.slider("CV Folds", min_value=3, max_value=10, value=5, key="fraud_cv_folds")
+        with c2:
+            run_comparison = st.checkbox("Run Model Comparison", value=True, key="fraud_run_comparison")
+        with c3:
+            auto_select_best = st.checkbox("Auto-select Best Algorithm", value=False, key="fraud_auto_select")
+
+        fraud_name = st.text_input("Custom Fraud Model Name (optional)", placeholder="e.g., fraud_rf_prod", key="fraud_name")
+        train_fraud_btn = st.button("🚀 Train Fraud Model", type="primary", use_container_width=True)
+
+        if train_fraud_btn:
+            if not algorithm:
+                st.error("No fraud algorithms available from backend.")
+            else:
+                with st.spinner("Training fraud model and generating CV report..."):
+                    payload = {
+                        "csv_path": csv_path,
+                        "target_column": target_column,
+                        "algorithm": algorithm,
+                        "cv_folds": cv_folds,
+                        "run_comparison": run_comparison,
+                        "auto_select_best": auto_select_best,
+                    }
+                    if fraud_name.strip():
+                        payload["filename"] = fraud_name.strip()
+                    result = api_call("/train-fraud", method="POST", data=payload)
+
+                if result and result.get("success"):
+                    st.success(f"Fraud model saved as {result['model_file']}")
+                    metrics = result.get("metrics", {})
+                    m1, m2, m3, m4 = st.columns(4)
+                    m1.metric("PR-AUC", metrics.get("pr_auc", "N/A"))
+                    m2.metric("Recall", metrics.get("recall", "N/A"))
+                    m3.metric("Precision", metrics.get("precision", "N/A"))
+                    m4.metric("F1 Score", metrics.get("f1_score", "N/A"))
+
+                    fi = result.get("feature_importance", [])
+                    if fi:
+                        st.markdown("#### 🔍 Global Feature Importance")
+                        fi_df = pd.DataFrame(fi)
+                        st.dataframe(fi_df, use_container_width=True)
+                        fig_fi = px.bar(fi_df.head(15), x="importance", y="feature", orientation="h", title="Top Features")
+                        fig_fi.update_layout(yaxis={"categoryorder": "total ascending"})
+                        st.plotly_chart(fig_fi, use_container_width=True)
+
+                    comparison = result.get("comparison_report")
+                    if comparison and comparison.get("rows"):
+                        st.markdown("#### 🧪 Cross-Validation Model Comparison")
+                        rows = []
+                        for row in comparison["rows"]:
+                            summary = row.get("summary", {})
+                            rows.append({
+                                "Algorithm": row.get("algorithm"),
+                                "Model": row.get("model_name"),
+                                "PR-AUC Mean": summary.get("pr_auc_mean"),
+                                "PR-AUC Std": summary.get("pr_auc_std"),
+                                "Recall Mean": summary.get("recall_mean"),
+                                "F1 Mean": summary.get("f1_score_mean"),
+                            })
+                        comp_df = pd.DataFrame(rows)
+                        st.dataframe(comp_df, use_container_width=True)
+                        st.info(f"Best model by {comparison.get('metric')}: {comparison.get('best_model_name')}")
+                elif result:
+                    st.error(result.get("error", "Training failed"))
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -362,55 +452,92 @@ elif page == "🔮 Predict":
     else:
         models = models_resp["models"]
         model_names = {m["filename"]: f"{m.get('model_name', 'Unknown')} ({m['filename']})" for m in models}
-
         selected_model = st.selectbox("Select Model", list(model_names.keys()), format_func=lambda x: model_names[x])
 
-        # Get model info
         model_meta = next((m for m in models if m["filename"] == selected_model), {})
+        model_type = model_meta.get("model_type", "N/A")
         n_features = model_meta.get("n_features", 10)
-
-        st.markdown(f"**Model:** {model_meta.get('model_name', 'N/A')} &nbsp;|&nbsp; **Type:** {model_meta.get('model_type', 'N/A')} &nbsp;|&nbsp; **Features:** {n_features}")
-
+        st.markdown(f"**Model:** {model_meta.get('model_name', 'N/A')} &nbsp;|&nbsp; **Type:** {model_type} &nbsp;|&nbsp; **Features:** {n_features}")
         st.markdown("---")
 
-        input_method = st.radio("Input Method", ["Manual Input", "Random Sample"], horizontal=True)
+        if model_type == "fraud_detection":
+            info = api_call(f"/model-info/{selected_model}") or {}
+            feature_order = info.get("feature_order", [])
+            default_record = {feature: 0.0 for feature in feature_order}
+            json_seed = json.dumps(default_record, indent=2) if feature_order else "{}"
+            record_text = st.text_area("Fraud Record JSON", value=json_seed, height=280)
 
-        if input_method == "Manual Input":
-            st.markdown("#### Enter Feature Values")
-            cols_per_row = 5
-            input_values = []
-            for row_start in range(0, n_features, cols_per_row):
-                cols = st.columns(min(cols_per_row, n_features - row_start))
-                for j, col in enumerate(cols):
-                    idx = row_start + j
-                    with col:
-                        val = st.number_input(f"Feature {idx+1}", value=0.0, key=f"feat_{idx}")
-                        input_values.append(val)
+            if st.button("🔮 Predict Fraud", type="primary", use_container_width=True):
+                try:
+                    record = json.loads(record_text)
+                    if not isinstance(record, dict):
+                        raise ValueError("Input JSON must be a single object")
+                except Exception as parse_error:
+                    st.error(f"Invalid JSON input: {parse_error}")
+                    record = None
+
+                if record is not None:
+                    with st.spinner("Scoring fraud risk..."):
+                        result = api_call("/predict-fraud", method="POST", data={
+                            "model_file": selected_model,
+                            "records": [record],
+                        })
+
+                    if result and result.get("success"):
+                        pred = result["predictions"][0]
+                        prob = result.get("probabilities", [None])[0]
+                        verdict = "Fraud" if pred == 1 else "Legit"
+                        st.success(f"Prediction: {verdict} | Probability: {prob} | Threshold: {result.get('threshold')}")
+
+                        contributors = (result.get("top_risk_contributors") or [[]])[0]
+                        if contributors:
+                            st.markdown("#### 🔍 Top Risk Contributors")
+                            cdf = pd.DataFrame(contributors)
+                            st.dataframe(cdf, use_container_width=True)
+                            fig = px.bar(cdf, x="contribution", y="transformed_feature", orientation="h")
+                            fig.update_layout(yaxis={"categoryorder": "total ascending"})
+                            st.plotly_chart(fig, use_container_width=True)
+                    elif result:
+                        st.error(f"Prediction failed: {result.get('error', 'Unknown error')}")
         else:
-            np.random.seed(int(time.time()))
-            input_values = np.random.randn(n_features).tolist()
-            st.markdown("#### Generated Random Input")
-            input_df = pd.DataFrame([input_values], columns=[f"Feature {i+1}" for i in range(n_features)])
-            st.dataframe(input_df, use_container_width=True)
+            input_method = st.radio("Input Method", ["Manual Input", "Random Sample"], horizontal=True)
 
-        if st.button("🔮 Predict", type="primary", use_container_width=True):
-            with st.spinner("Making prediction..."):
-                result = api_call("/predict", method="POST", data={
-                    "model_file": selected_model,
-                    "input_data": [input_values],
-                })
+            if input_method == "Manual Input":
+                st.markdown("#### Enter Feature Values")
+                cols_per_row = 5
+                input_values = []
+                for row_start in range(0, n_features, cols_per_row):
+                    cols = st.columns(min(cols_per_row, n_features - row_start))
+                    for j, col in enumerate(cols):
+                        idx = row_start + j
+                        with col:
+                            val = st.number_input(f"Feature {idx+1}", value=0.0, key=f"feat_{idx}")
+                            input_values.append(val)
+            else:
+                np.random.seed(int(time.time()))
+                input_values = np.random.randn(n_features).tolist()
+                st.markdown("#### Generated Random Input")
+                input_df = pd.DataFrame([input_values], columns=[f"Feature {i+1}" for i in range(n_features)])
+                st.dataframe(input_df, use_container_width=True)
 
-            if result and result.get("success"):
-                pred = result["predictions"][0]
-                st.markdown(f"""
-                <div class="success-box">
-                    🎯 <b>Prediction:</b> {pred} &nbsp;&nbsp;|&nbsp;&nbsp;
-                    <b>Model:</b> {result.get('model_name', 'N/A')} &nbsp;&nbsp;|&nbsp;&nbsp;
-                    <b>Type:</b> {result.get('model_type', 'N/A')}
-                </div>
-                """, unsafe_allow_html=True)
-            elif result:
-                st.error(f"Prediction failed: {result.get('error', 'Unknown error')}")
+            if st.button("🔮 Predict", type="primary", use_container_width=True):
+                with st.spinner("Making prediction..."):
+                    result = api_call("/predict", method="POST", data={
+                        "model_file": selected_model,
+                        "input_data": [input_values],
+                    })
+
+                if result and result.get("success"):
+                    pred = result["predictions"][0]
+                    st.markdown(f"""
+                    <div class="success-box">
+                        🎯 <b>Prediction:</b> {pred} &nbsp;&nbsp;|&nbsp;&nbsp;
+                        <b>Model:</b> {result.get('model_name', 'N/A')} &nbsp;&nbsp;|&nbsp;&nbsp;
+                        <b>Type:</b> {result.get('model_type', 'N/A')}
+                    </div>
+                    """, unsafe_allow_html=True)
+                elif result:
+                    st.error(f"Prediction failed: {result.get('error', 'Unknown error')}")
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -485,6 +612,42 @@ elif page == "📊 Model Comparison":
             comparison_df = pd.DataFrame(rows)
             st.dataframe(comparison_df, use_container_width=True)
 
+            fraud_models = [
+                m for m in valid_models
+                if m.get("model_type") == "fraud_detection"
+            ]
+            if fraud_models:
+                st.markdown("### 💳 Fraud CV Comparison Report")
+                fraud_choice = st.selectbox(
+                    "Select Fraud Model Report",
+                    [m["filename"] for m in fraud_models],
+                    format_func=lambda x: next((f"{m.get('model_name', x)} ({x})" for m in fraud_models if m["filename"] == x), x),
+                    key="fraud_report_model",
+                )
+                fraud_info = api_call(f"/model-info/{fraud_choice}") or {}
+                report = fraud_info.get("comparison_report")
+                if report and report.get("rows"):
+                    report_rows = []
+                    for row in report["rows"]:
+                        summary = row.get("summary", {})
+                        report_rows.append({
+                            "Algorithm": row.get("algorithm"),
+                            "Model": row.get("model_name"),
+                            "PR-AUC Mean": summary.get("pr_auc_mean"),
+                            "PR-AUC Std": summary.get("pr_auc_std"),
+                            "Recall Mean": summary.get("recall_mean"),
+                            "F1 Mean": summary.get("f1_score_mean"),
+                        })
+                    report_df = pd.DataFrame(report_rows)
+                    st.dataframe(report_df, use_container_width=True)
+                    fig_report = px.bar(report_df, x="Algorithm", y="PR-AUC Mean", title="CV PR-AUC by Algorithm")
+                    st.plotly_chart(fig_report, use_container_width=True)
+                    st.caption(
+                        f"Best by {report.get('metric')}: {report.get('best_model_name')} ({report.get('best_algorithm')})"
+                    )
+                else:
+                    st.info("Selected fraud model does not include a comparison report.")
+
             # Training time comparison
             st.markdown("### ⏱️ Training Time Comparison")
             fig2 = px.bar(
@@ -548,7 +711,8 @@ elif page == "📁 Saved Models":
         st.markdown("---")
 
         for i, m in enumerate(models):
-            with st.expander(f"{'🧮' if m.get('model_type') == 'classical' else '⚛️'} {m.get('model_name', m['filename'])} — `{m['filename']}`", expanded=False):
+            model_icon = "🧮" if m.get("model_type") == "classical" else ("⚛️" if m.get("model_type") == "quantum" else "💳")
+            with st.expander(f"{model_icon} {m.get('model_name', m['filename'])} — `{m['filename']}`", expanded=False):
                 if "error" in m:
                     st.error(m["error"])
                     continue
